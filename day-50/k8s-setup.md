@@ -92,9 +92,10 @@ A Kubernetes cluster consists of a control plane and one or more nodes. The cont
 +-------------------------------+     +-------------------------------+
 ```
 
-This is a conceptual multi-node architecture. The default kind cluster created in Task 4 has only one node, which also runs workloads.
+The above one is a conceptual multi-node architecture. The default kind cluster created in Task 4 has only one node, which also runs workloads.
 
-<img width="1440" height="1774" alt="image" src="https://github.com/user-attachments/assets/65f8c457-ad87-4f83-849e-04562d20b786" />
+<img width="1199" height="1312" alt="image" src="https://github.com/user-attachments/assets/43eb0130-78a9-4f53-b604-2fd9ac8cffa5" />
+
 
 
 ### Control plane components

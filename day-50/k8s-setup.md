@@ -48,7 +48,7 @@ A Kubernetes cluster consists of a control plane and one or more nodes. The cont
 +-------------------------------------------------------+
 |                     CONTROL PLANE                     |
 |                                                       |
-|  kube-scheduler <----> kube-apiserver <----> etcd       |
+|  kube-scheduler <----> kube-apiserver <----> etcd     |
 |                              ^                        |
 |                              |                        |
 |                    kube-controller-manager            |
@@ -72,8 +72,8 @@ A Kubernetes cluster consists of a control plane and one or more nodes. The cont
 
 This is a conceptual multi-node architecture. The default kind cluster created in Task 4 has only one node, which also runs workloads.
 
-<!-- Optional: Add your own architecture drawing here. -->
-<!-- ![Kubernetes architecture](images/k8s-architecture.png) -->
+<img width="1440" height="1774" alt="image" src="https://github.com/user-attachments/assets/65f8c457-ad87-4f83-849e-04562d20b786" />
+
 
 ### Control plane components
 

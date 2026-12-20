@@ -163,17 +163,40 @@ The above one is a conceptual multi-node architecture. The default kind cluster 
 
 ### Installation on Linux (amd64)
 
+### kubectl Version Compatibility
+
+- `kubectl` should be within one minor version (±1) of the Kubernetes API server version.
+- For example, if the API server version is `v1.35`:
+  - `v1.34`, `v1.35`, and `v1.36` are supported.
+  - `v1.33` and `v1.37` are not officially supported.
+- Using the same minor version as the API server is recommended.
+- This is known as the **Kubernetes Version Skew Policy**.
+
+
 ```bash
 curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
 chmod +x kubectl
 sudo mv kubectl /usr/local/bin/kubectl
 ```
 
-### Verify installation
+### kubectl Configuration
+
+- By default, `kubectl` uses the configuration file located at `~/.kube/config`.
+- This file is called **kubeconfig** and contains cluster details, user credentials, and contexts.
+- It helps `kubectl` connect to the correct Kubernetes cluster.
+
+**Verify cluster connectivity:**
 
 ```bash
-kubectl version --client
+kubectl cluster-info
 ```
+
+**Check versions:**
+
+- `kubectl version --client` — Shows the installed kubectl version.
+- `kubectl version` — Shows both the kubectl (client) and Kubernetes API server (server) versions when connected to a cluster.
+
+This command displays the Kubernetes control plane and cluster service endpoints, helping verify that `kubectl` can communicate with the cluster.
 
 This displays the installed client version without requiring a running cluster. Keep kubectl within one minor version of the cluster API server.
 

@@ -239,19 +239,21 @@ kind version
 kind create cluster --name devops-cluster --wait 120s
 ```
 
-kind creates a Docker container that acts as a Kubernetes node and configures kubectl to connect to the cluster.
+kind creates a Docker container that acts as a Kubernetes node and configures kubectl to connect to the cluster. And waits upto 2min (120secs) for cluster to be ready.
 
 ![Cluster creation](images/create-cluster.png)
 
 ### Step 4: Verify the cluster
 
 ```bash
-kubectl cluster-info
+kubectl cluster-info   (shows k8s control-plane API server endpoint and CoreDNS service endpoint)
 kubectl get nodes
 kubectl get nodes -o wide
 ```
 
 Expected result: a node named `devops-cluster-control-plane` with status `Ready` and role `control-plane`. The Kubernetes version and API endpoint depend on the installed versions and local environment.
+* By default, **KIND** creates **1** node only, which is the **control-plane node**.
+* **-o wide** in the kubectl get nodes: gives the detailed information about the nodes such as IP address, OS image, kernel version and container runtime.
 
 ![Cluster nodes showing Ready](images/cluster-nodes.png)
 
@@ -347,7 +349,7 @@ If present, `local-path-provisioner` in the `local-path-storage` namespace provi
 | RESTARTS | Reported container restart count. Zero does not prove that an application has never had a problem. |
 | AGE | Time elapsed since the Pod object was created. |
 
-Expected result: the core system Pods become Running and ready after initialization. Verify the actual status in the terminal before recording the result.
+Expected result: the core system Pods become Running and ready after initialization.
 
 ---
 
@@ -376,13 +378,13 @@ Expected result: a newly created control plane node with status `Ready`.
 ### Step 3: Explore Kubernetes contexts
 
 ```bash
-# Display the active context
+# Display the active context / Check which cluster kubectl is connected to
 kubectl config current-context
 
-# List available contexts
+# List available contexts / List all available contexts (clusters)
 kubectl config get-contexts
 
-# Display merged kubeconfig information
+# Display merged kubeconfig information / See the full kubeconfig
 kubectl config view
 ```
 

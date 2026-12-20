@@ -142,7 +142,7 @@ The above one is a conceptual multi-node architecture. The default kind cluster 
 - Pods running on that node may become unavailable.
 - The control plane detects the node failure.
 - Kubernetes can create replacement Pods on other healthy nodes if they are managed by a Deployment or similar controller.
-- Standalone Pods are not automatically recreated on other nodes.
+- Standalone Pods (Pod created directly without a Deployment or any other controller managing it) are not automatically recreated on other nodes.
 - If there is only one node in the cluster, there is no alternative node to run the Pods.
 
 ---

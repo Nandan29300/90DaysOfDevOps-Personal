@@ -159,7 +159,7 @@ The above one is a conceptual multi-node architecture. The default kind cluster 
 
 ## Task 3: Install kubectl
 
-`kubectl` is the command-line client used to communicate with the Kubernetes API server.
+`kubectl` is the command-line client used to communicate with the Kubernetes API server to manage the Kubernetes cluster.
 
 ### Installation on Linux (amd64)
 

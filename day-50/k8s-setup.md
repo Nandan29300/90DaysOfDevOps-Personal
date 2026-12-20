@@ -145,6 +145,15 @@ The above one is a conceptual multi-node architecture. The default kind cluster 
 - Standalone Pods (Pod created directly without a Deployment or any other controller managing it) are not automatically recreated on other nodes.
 - If there is only one node in the cluster, there is no alternative node to run the Pods.
 
+### Standalone Pod vs Deployment-managed Pod
+
+| Scenario | Standalone Pod | Deployment-managed Pod |
+|---|---|---|
+| Container crashes | Can restart automatically | Can restart automatically |
+| Pod gets deleted | Not recreated | Automatically recreated |
+| Worker node fails | No replacement Pod | Replacement Pod on a healthy node |
+| Automatic scaling | Not supported | Supported with autoscaler (HPA) |
+
 ---
 
 ## Task 3: Install kubectl

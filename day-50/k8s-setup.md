@@ -118,31 +118,32 @@ The above one is a conceptual multi-node architecture. The default kind cluster 
 
 ### What happens when I run `kubectl apply -f pod.yaml`?
 
-1. `kubectl` reads the YAML manifest and sends an API request using the current kubeconfig context.
-2. The API server authenticates the client, checks authorization, and performs admission processing and validation.
-3. The accepted Pod object is persisted in etcd through the API server.
-4. The scheduler watches the API for unscheduled Pods, selects a suitable node, and records the binding through the API server.
-5. The kubelet on the selected node observes the assigned Pod and asks the container runtime to create its sandbox and start its containers.
-6. The runtime pulls the required images when needed, and Pod networking is configured using the CNI plugin.
-7. The kubelet reports Pod and container status back to the API server. The Pod can reach `Running` once its containers have been created and at least one is running or starting/restarting.
-8. If a matching Service exists, EndpointSlice controllers and the Service networking implementation help route traffic to eligible backend Pods.
+1. `kubectl` reads the YAML file and sends a request to the API server.
+2. The API server validates the request and stores the Pod information in etcd.
+3. The scheduler selects a suitable node for the Pod and records the assignment through the API server.
+4. The kubelet on the selected node receives the Pod information from the API server.
+5. The kubelet instructs the container runtime to pull the required image if needed and create the Pod's containers.
+6. The CNI plugin sets up networking for the Pod before the application containers start.
+7. The kubelet reports the Pod's status back to the API server.
 
-The controller manager continuously reconciles relevant resources. For a standalone Pod, it does not create a replacement merely because the Pod disappears. For a Deployment, controllers create and maintain the required replicas.
+**Simple flow:**
+
+`kubectl → API Server → Scheduler (node selection) → API Server → kubelet → Container Runtime → Running Pod`
 
 ### What happens if the API server goes down?
 
-- If no healthy API server remains, `kubectl` cannot reliably read or modify cluster resources.
-- Existing running containers and previously configured networking can continue working, although normal cluster operations may degrade.
-- Scheduling, deployments and controller reconciliation cannot proceed normally until API access is restored.
-- In a highly available cluster, another healthy API server can continue serving requests.
+- We cannot manage the cluster using `kubectl` if no API server is available.
+- Existing running Pods can continue working.
+- New Pods cannot be scheduled, and cluster changes cannot happen normally.
+- Once the API server is restored, normal cluster operations can resume.
 
 ### What happens if a worker node goes down?
 
-- Workloads on the failed node may become unavailable.
-- The control plane detects missing node heartbeats and can mark the node `NotReady` or `Unknown`.
-- After applicable toleration and eviction delays, controllers such as ReplicaSets can create replacement Pods on healthy nodes if capacity and scheduling constraints permit.
-- A standalone Pod is not automatically recreated on another node. Kubernetes creates replacement Pods rather than moving existing Pods between nodes.
-- In a single-node cluster, there is no alternative node for workloads to be scheduled on.
+- Pods running on that node may become unavailable.
+- The control plane detects the node failure.
+- Kubernetes can create replacement Pods on other healthy nodes if they are managed by a Deployment or similar controller.
+- Standalone Pods are not automatically recreated on other nodes.
+- If there is only one node in the cluster, there is no alternative node to run the Pods.
 
 ---
 

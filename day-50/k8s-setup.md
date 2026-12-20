@@ -39,58 +39,59 @@ A Kubernetes cluster consists of a control plane and one or more nodes. The cont
 
 ### Architecture diagram
 
-```text
-                       User / DevOps Engineer
-                                |
-                             kubectl
-                                |
-                                v
-+----------------------------------------------------------------+
-|                         CONTROL PLANE                          |
-|                                                                |
-|   +----------------+     +----------------+     +----------+   |
-|   | kube-scheduler |<--->| kube-apiserver |<--->|   etcd   |   |
-|   +----------------+     +----------------+     +----------+   |
-|                                  ^                             |
-|                                  |                             |
-|                                  v                             |
-|                     +-------------------------+                |
-|                     | kube-controller-manager |                |
-|                     +-------------------------+                |
-|                                                                |
-+----------------------------------|-----------------------------+
-                                   |
-                            Kubernetes API
-                                   |
-               +-------------------+-------------------+
-               |                                       |
-               v                                       v
-+-------------------------------+     +-------------------------------+
-|         WORKER NODE 1         |     |         WORKER NODE 2         |
-|                               |     |                               |
-|  +---------+  +------------+  |     |  +---------+  +------------+  |
-|  | kubelet |  | kube-proxy |  |     |  | kubelet |  | kube-proxy |  |
-|  +---------+  +------------+  |     |  +---------+  +------------+  |
-|       |              |        |     |       |              |        |
-|       v              v        |     |       v              v        |
-|  +-----------+  Service       |     |  +-----------+  Service       |
-|  | Container |  Networking    |     |  | Container |  Networking    |
-|  | Runtime   |  Rules         |     |  | Runtime   |  Rules         |
-|  +-----------+                |     |  +-----------+                |
-|       |                       |     |       |                       |
-|       v                       |     |       v                       |
-|  +-------------------------+  |     |  +-------------------------+  |
-|  |          Pods           |  |     |  |          Pods           |  |
-|  |  +-------+   +-------+  |  |     |  |  +-------+   +-------+  |  |
-|  |  | Pod 1 |   | Pod 2 |  |  |     |  |  | Pod 3 |   | Pod 4 |  |  |
-|  |  +-------+   +-------+  |  |     |  |  +-------+   +-------+  |  |
-|  +-------------------------+  |     |  +-------------------------+  |
-|              ^                |     |              ^                |
-|              |                |     |              |                |
-|         CNI Plugin            |     |         CNI Plugin            |
-|       (Pod Networking)        |     |       (Pod Networking)        |
-+-------------------------------+     +-------------------------------+
+```mermaid
+flowchart TB
+    U[User / DevOps Engineer] --> K[kubectl]
+
+    subgraph CP["Control Plane"]
+        API[kube-apiserver]
+        ETCD[(etcd)]
+        SCH[kube-scheduler]
+        CM[kube-controller-manager]
+
+        API <--> ETCD
+        SCH <--> API
+        CM <--> API
+    end
+
+    K --> API
+
+    subgraph W1["Worker Node 1"]
+        KL1[kubelet]
+        KP1[kube-proxy]
+        CR1[Container Runtime]
+        CNI1[CNI Plugin]
+        P1[Pods / Containers]
+        N1[Service Networking Rules]
+
+        KL1 --> CR1
+        CR1 --> P1
+        CR1 --> CNI1
+        CNI1 -->|Pod Networking| P1
+        KP1 --> N1
+    end
+
+    subgraph W2["Worker Node 2"]
+        KL2[kubelet]
+        KP2[kube-proxy]
+        CR2[Container Runtime]
+        CNI2[CNI Plugin]
+        P2[Pods / Containers]
+        N2[Service Networking Rules]
+
+        KL2 --> CR2
+        CR2 --> P2
+        CR2 --> CNI2
+        CNI2 -->|Pod Networking| P2
+        KP2 --> N2
+    end
+
+    API <--> KL1
+    API <--> KP1
+    API <--> KL2
+    API <--> KP2
 ```
+
 
 The above one is a conceptual multi-node architecture. The default kind cluster created in Task 4 has only one node, which also runs workloads.
 

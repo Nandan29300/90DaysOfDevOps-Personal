@@ -191,14 +191,14 @@ sudo mv kubectl /usr/local/bin/kubectl
 kubectl cluster-info
 ```
 
+This command displays the Kubernetes control plane and cluster service endpoints, helping verify that `kubectl` can communicate with the cluster.
+
 **Check versions:**
 
 - `kubectl version --client` — Shows the installed kubectl version.
 - `kubectl version` — Shows both the kubectl (client) and Kubernetes API server (server) versions when connected to a cluster.
 
-This command displays the Kubernetes control plane and cluster service endpoints, helping verify that `kubectl` can communicate with the cluster.
 
-This displays the installed client version without requiring a running cluster. Keep kubectl within one minor version of the cluster API server.
 
 <!-- Add screenshot after executing the command. -->
 ![kubectl client version](images/kubectl-version.png)

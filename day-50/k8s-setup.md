@@ -97,7 +97,6 @@ The above one is a conceptual multi-node architecture. The default kind cluster 
 <img width="1199" height="1312" alt="image" src="https://github.com/user-attachments/assets/43eb0130-78a9-4f53-b604-2fd9ac8cffa5" />
 
 
-
 ### Control plane components
 
 | Component | Responsibility |

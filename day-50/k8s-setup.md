@@ -40,34 +40,56 @@ A Kubernetes cluster consists of a control plane and one or more nodes. The cont
 ### Architecture diagram
 
 ```text
-                     User / DevOps Engineer
-                              |
-                           kubectl
-                              |
-                              v
-+-------------------------------------------------------+
-|                     CONTROL PLANE                     |
-|                                                       |
-|  kube-scheduler <----> kube-apiserver <----> etcd     |
-|                              ^                        |
-|                              |                        |
-|                    kube-controller-manager            |
-+------------------------------|------------------------+
-                               | Kubernetes API
-               +---------------+---------------+
-               |                               |
-               v                               v
-+----------------------------+  +----------------------------+
-|       WORKER NODE 1        |  |       WORKER NODE 2        |
-|                            |  |                            |
-|  kubelet      kube-proxy   |  |  kubelet      kube-proxy   |
-|     |         CNI plugin   |  |     |         CNI plugin   |
-|     v                      |  |     v                      |
-|  Container runtime         |  |  Container runtime         |
-|     |                      |  |     |                      |
-|     v                      |  |     v                      |
-|  Pods / Containers         |  |  Pods / Containers         |
-+----------------------------+  +----------------------------+
+                       User / DevOps Engineer
+                                |
+                             kubectl
+                                |
+                                v
++----------------------------------------------------------------+
+|                         CONTROL PLANE                          |
+|                                                                |
+|   +----------------+     +----------------+     +----------+   |
+|   | kube-scheduler |<--->| kube-apiserver |<--->|   etcd   |   |
+|   +----------------+     +----------------+     +----------+   |
+|                                  ^                             |
+|                                  |                             |
+|                                  v                             |
+|                     +-------------------------+                |
+|                     | kube-controller-manager |                |
+|                     +-------------------------+                |
+|                                                                |
++----------------------------------|-----------------------------+
+                                   |
+                            Kubernetes API
+                                   |
+               +-------------------+-------------------+
+               |                                       |
+               v                                       v
++-------------------------------+     +-------------------------------+
+|         WORKER NODE 1         |     |         WORKER NODE 2         |
+|                               |     |                               |
+|  +---------+  +------------+  |     |  +---------+  +------------+  |
+|  | kubelet |  | kube-proxy |  |     |  | kubelet |  | kube-proxy |  |
+|  +---------+  +------------+  |     |  +---------+  +------------+  |
+|       |              |        |     |       |              |        |
+|       v              v        |     |       v              v        |
+|  +-----------+  Service       |     |  +-----------+  Service       |
+|  | Container |  Networking    |     |  | Container |  Networking    |
+|  | Runtime   |  Rules         |     |  | Runtime   |  Rules         |
+|  +-----------+                |     |  +-----------+                |
+|       |                       |     |       |                       |
+|       v                       |     |       v                       |
+|  +-------------------------+  |     |  +-------------------------+  |
+|  |          Pods           |  |     |  |          Pods           |  |
+|  |  +-------+   +-------+  |  |     |  |  +-------+   +-------+  |  |
+|  |  | Pod 1 |   | Pod 2 |  |  |     |  |  | Pod 3 |   | Pod 4 |  |  |
+|  |  +-------+   +-------+  |  |     |  |  +-------+   +-------+  |  |
+|  +-------------------------+  |     |  +-------------------------+  |
+|              ^                |     |              ^                |
+|              |                |     |              |                |
+|         CNI Plugin            |     |         CNI Plugin            |
+|       (Pod Networking)        |     |       (Pod Networking)        |
++-------------------------------+     +-------------------------------+
 ```
 
 This is a conceptual multi-node architecture. The default kind cluster created in Task 4 has only one node, which also runs workloads.

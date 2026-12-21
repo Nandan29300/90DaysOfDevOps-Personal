@@ -286,7 +286,8 @@ kind create cluster --name devops-cluster --wait 120s
 
 kind creates a Docker container that acts as a Kubernetes node and configures kubectl to connect to the cluster. And waits upto 2min (120secs) for cluster to be ready.
 
-![Cluster creation](images/create-cluster.png)
+<img width="1147" height="339" alt="image" src="https://github.com/user-attachments/assets/b739786e-4f94-4560-a34b-e659f766e096" />
+
 
 ### Step 4: Verify the cluster
 

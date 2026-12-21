@@ -231,9 +231,7 @@ This command displays the Kubernetes control plane and cluster service endpoints
 - `kubectl version` — Shows both the kubectl (client) and Kubernetes API server (server) versions when connected to a cluster.
 
 
-
-<!-- Add screenshot after executing the command. -->
-![kubectl client version](images/kubectl-version.png)
+<img width="1102" height="188" alt="Screenshot from 2026-12-21 22-21-30" src="https://github.com/user-attachments/assets/efc3e646-af67-42b4-9723-2f8d8ba46f60" />
 
 ---
 
@@ -301,7 +299,7 @@ Expected result: a node named `devops-cluster-control-plane` with status `Ready`
 * By default, **KIND** creates **1** node only, which is the **control-plane node**.
 * **-o wide** in the kubectl get nodes: gives the detailed information about the nodes such as IP address, OS image, kernel version and container runtime.
 
-![Cluster nodes showing Ready](images/cluster-nodes.png)
+<img width="1797" height="372" alt="image" src="https://github.com/user-attachments/assets/d43ffc09-61e6-4ad6-b519-924be653fe61" />
 
 ---
 
@@ -332,7 +330,11 @@ kubectl describe node devops-cluster-control-plane
 
 Displays node conditions, capacity, allocatable resources, labels, assigned Pods and events. This is useful when troubleshooting node or scheduling problems.
 
-![Node details](images/node-details.png)
+<img width="1872" height="991" alt="image" src="https://github.com/user-attachments/assets/72531dcf-7064-48ad-a681-d1a1d547f438" />
+
+
+<img width="1872" height="991" alt="image" src="https://github.com/user-attachments/assets/d8928e84-9cea-44a4-8a5a-fdc5aa6fe461" />
+
 
 ### 4. List namespaces
 
@@ -350,7 +352,8 @@ Namespaces logically organize resources within a cluster.
 | kube-node-lease | Lease objects used for node heartbeats. |
 | local-path-storage | May be present in kind for local dynamic storage provisioning. |
 
-![Cluster namespaces](images/namespaces.png)
+<img width="1118" height="224" alt="image" src="https://github.com/user-attachments/assets/2a618e83-3f77-426d-b089-c91f8897bd4f" />
+
 
 ### 5. List Pods across all namespaces
 
@@ -360,7 +363,8 @@ kubectl get pods -A
 
 `-A` is shorthand for `--all-namespaces`.
 
-![All cluster pods](images/all-pods.png)
+<img width="1178" height="298" alt="image" src="https://github.com/user-attachments/assets/ff0f8fae-c933-4b74-aa60-6e86bacc30b8" />
+
 
 ### 6. Explore kube-system Pods
 
@@ -368,7 +372,8 @@ kubectl get pods -A
 kubectl get pods -n kube-system
 ```
 
-![Kubernetes system pods](images/kube-system-pods.png)
+<img width="1178" height="298" alt="image" src="https://github.com/user-attachments/assets/070943a7-c6e3-4be6-83cb-1f6143a8d862" />
+
 
 ### Mapping running system Pods to the architecture
 
@@ -419,7 +424,8 @@ kubectl get nodes
 
 Expected result: a newly created control plane node with status `Ready`.
 
-![Cluster deletion and recreation](images/cluster-lifecycle.png)
+<img width="1425" height="606" alt="image" src="https://github.com/user-attachments/assets/94e5ee29-6074-45d4-af1b-5324d7289e44" />
+
 
 ### Step 3: Explore Kubernetes contexts
 
@@ -436,7 +442,8 @@ kubectl config view
 
 The expected context for this cluster is `kind-devops-cluster`.
 
-![Kubernetes contexts](images/kubeconfig-contexts.png)
+<img width="1425" height="462" alt="image" src="https://github.com/user-attachments/assets/52da6d57-7dd5-45f4-ac5d-61763f518c9c" />
+
 
 ### What is a kubeconfig?
 

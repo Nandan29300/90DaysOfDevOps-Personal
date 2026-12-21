@@ -174,20 +174,40 @@ The above one is a conceptual multi-node architecture. The default kind cluster 
 
 
 ```bash
-# Download the latest stable version of kubectl
-VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)
-curl -LO "https://dl.k8s.io/release/${VERSION}/bin/linux/amd64/kubectl"
+uname -m
 
-# Download the checksum
-curl -LO "https://dl.k8s.io/release/${VERSION}/bin/linux/amd64/kubectl.sha256"
+cd ~
+rm -f kubectl kubectl.sha256
 
-# Validate the binary and install only if verification succeeds
-echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check && \
-chmod +x kubectl && \
-sudo mv kubectl /usr/local/bin/kubectl
+type -a kubectl
 
-# Verify the installation
+VERSION=$(curl -fsSL https://dl.k8s.io/release/stable.txt)
+echo "$VERSION"
+
+# Download kubectl
+curl -fLO "https://dl.k8s.io/release/${VERSION}/bin/linux/amd64/kubectl"
+
+curl -fLO "https://dl.k8s.io/release/${VERSION}/bin/linux/amd64/kubectl.sha256"
+
+echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check
+
+# Install kubectl
+sudo install -o root -g root -m 0755 kubectl /usr/local/bin/kubectl
+
+# refresh the shell's command cache
+hash -r
+
+# verify installation
+which kubectl
+
+# check the client version
 kubectl version --client
+
+# for detailed information
+kubectl version --client --output=yaml
+
+# clean up downloaded files
+rm -f kubectl kubectl.sha256
 
 ```
 
@@ -226,8 +246,17 @@ I chose kind for this exercise because it uses Docker containers as Kubernetes n
 ### Step 1: Check Docker
 
 ```bash
+
+# Install docker
+sudo apt update
+sudo apt install -y docker.io
+
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+newgrp docker
+
 docker --version
-docker info
+docker run hello-world
 ```
 
 Docker must be installed and its daemon accessible before creating the cluster.
@@ -235,9 +264,17 @@ Docker must be installed and its daemon accessible before creating the cluster.
 ### Step 2: Install kind (Linux amd64)
 
 ```bash
-[ $(uname -m) = aarch64 ] && curl -Lo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-arm64
+
+# Install kind
+curl -fLo ./kind https://kind.sigs.k8s.io/dl/v0.33.0/kind-linux-amd64
+
+# give executable permissions
 chmod +x ./kind
+
+# move the binary
 sudo mv ./kind /usr/local/bin/kind
+
+# verify installation
 kind version
 ```
 

@@ -174,12 +174,20 @@ The above one is a conceptual multi-node architecture. The default kind cluster 
 
 
 ```bash
-curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl"
-chmod +x kubectl
+# Download the latest stable version of kubectl
+VERSION=$(curl -L -s https://dl.k8s.io/release/stable.txt)
+curl -LO "https://dl.k8s.io/release/${VERSION}/bin/linux/amd64/kubectl"
+
+# Download the checksum
+curl -LO "https://dl.k8s.io/release/${VERSION}/bin/linux/amd64/kubectl.sha256"
+
+# Validate the binary and install only if verification succeeds
+echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check && \
+chmod +x kubectl && \
 sudo mv kubectl /usr/local/bin/kubectl
 
-curl -LO "https://dl.k8s.io/release/$(curl -L -s https://dl.k8s.io/release/stable.txt)/bin/linux/amd64/kubectl.sha256"
-echo "$(cat kubectl.sha256)  kubectl" | sha256sum --check
+# Verify the installation
+kubectl version --client
 
 ```
 

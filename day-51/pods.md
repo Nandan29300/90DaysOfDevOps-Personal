@@ -252,12 +252,12 @@ Client dry-run may not catch every server-side validation rule. A new Pod name e
 ### Task 5: Pod Labels and Filtering
 
 ```bash
-kubectl get pods --show-labels
-kubectl get pods -l app=nginx
-kubectl get pods -l environment=dev
-kubectl label pod nginx-pod environment=production
-kubectl get pods --show-labels
-kubectl label pod nginx-pod environment-
+kubectl get pods --show-labels                 # shows all the labels
+kubectl get pods -l app=nginx                  # get pods whose label is set to **app=nginx**
+kubectl get pods -l environment=dev            # get pods whose label is set to **environment=dev**
+kubectl label pod nginx-pod environment=production  # add the label to the nginx pod by setting environment to production
+kubectl get pods --show-labels                 # shows all the labels
+kubectl label pod nginx-pod environment-       # remove the label from the nginx-pod
 ```
 
 Labels are key-value pairs used to organize and select resources. Custom labels do not automatically change how an application runs. Services and controllers can use selectors to find matching Pods.

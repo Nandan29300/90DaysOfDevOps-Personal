@@ -190,7 +190,7 @@ kubectl run test-pod --image=nginx --dry-run=client -o yaml > examples/test-pod.
 | restartPolicy | Omitted (defaults to Always) | Always |
 | dnsPolicy | Omitted (defaults to ClusterFirst) | ClusterFirst |
 
-The client-generated YAML may also contain `creationTimestamp: null`, `resources: {}` and `status: {}`. Exact output depends on the kubectl version. It does not contain real server-assigned UID, resourceVersion, node assignment or running status.
+The client-generated dry-run output **(kubectl generates it locally)** YAML may also contain `creationTimestamp: null`, `resources: {}` and `status: {}`. Exact output depends on the kubectl version. It does not contain real server-assigned UID, resourceVersion, node assignment or running status.
 
 In contrast, `kubectl get pod redis-pod -o yaml` retrieves a live object that can include UID, creation timestamp, resourceVersion, defaulted fields, node name, Pod IP and status. These are not the same as client dry-run output.
 

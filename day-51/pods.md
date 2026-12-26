@@ -209,13 +209,14 @@ In contrast, `kubectl get pod redis-pod -o yaml` retrieves a live object that ca
 
 ### Task 4: Validate Before Applying
 
+Both client and server - validating manifests without actually creating or updating resources.
 ```bash
 kubectl apply -f manifests/nginx-pod.yaml --dry-run=client
 kubectl apply -f manifests/nginx-pod.yaml --dry-run=server
 ```
 
-- Client dry-run: prepares the request without submitting a resource-changing request. It may still contact the API server for discovery, validation or reading existing resources.
-- Server dry-run: sends a request to the API server, which performs validation, defaulting and applicable admission checks without persisting the change.
+- Client dry-run: Quick, basic validation. Prepares the request without submitting a resource-changing request. It may still contact the API server for discovery, validation or reading existing resources.
+- Server dry-run: More thorough validation against the actual cluster. Sends a request to the API server, which performs validation, defaulting and applicable admission checks without persisting the change.
 
 Now intentionally break your YAML (remove the `image` field or add an invalid field) and run dry-run again. See what error you get.
 

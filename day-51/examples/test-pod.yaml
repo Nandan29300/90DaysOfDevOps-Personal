@@ -1,1 +1,8 @@
+
+
+# You don't need to write this manually. Generate it using:
+
 kubectl run test-pod --image=nginx --dry-run=client -o yaml > examples/test-pod.yaml
+
+
+# Purpose: Learn how to automatically generate Kubernetes manifest templates without creating resources.

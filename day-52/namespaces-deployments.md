@@ -242,6 +242,8 @@ kubectl delete pod <actual-deployment-pod-name> -n dev --wait=false
 kubectl get pods -n dev -l app=nginx -w
 ```
 
+- **--wait=false:** Sends the deletion request and immediately returns control to your terminal while deletion continues in the background.
+
 Replace the placeholder with a real Pod name. Press Ctrl+C to exit the watch after the replacement becomes Ready.
 
 ```mermaid
@@ -265,7 +267,11 @@ flowchart LR
 
 Self-healing does not guarantee instant recovery or preserve local container data. A Pod replacement is not the same as a container restart.
 
-<!-- ![Self-healing](images/task4-self-healing.png) -->
+
+<img width="1913" height="386" alt="image" src="https://github.com/user-attachments/assets/4adf6ae5-7035-4e6b-a5c0-cb97b0f73e99" />
+
+<img width="1882" height="454" alt="image" src="https://github.com/user-attachments/assets/9ade3761-7bc9-492a-898c-9308eef0116a" />
+
 
 ## Task 5 – Scaling
 

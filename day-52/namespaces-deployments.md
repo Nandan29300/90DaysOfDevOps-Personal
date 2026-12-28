@@ -68,7 +68,7 @@ Every additional worker node typically adds two Pods to kube-system:
 - So for 1 Control plane and 0 worker nodes = there will be **8 pods** running in the kube-system namespace.
 - For 1 Control plane and 1 worker nodes = there will **10 pods** running in the kube-system namespace.
 
-<!-- Add screenshot after execution: ![Default namespaces](images/task1-default-namespaces.png) -->
+<img width="1918" height="513" alt="Screenshot from 2026-12-28 23-30-25" src="https://github.com/user-attachments/assets/83458c19-561c-4c74-8987-c565e5cbaba4" />
 
 ## Task 2 – Create and use custom namespaces
 
@@ -121,9 +121,15 @@ kubectl get pods -A
 
 **Answer:** Not if the current namespace is default. `kubectl get pods -A` lists them across namespaces, along with other Pods visible to your credentials.
 
-**My observation:** [Record output]
+**My observation:** 
+- When I run **kubectl get pods**,it does not show any pods as there are no pods in the default namespace.
+- When I run **kubectl get pods -A**, it shows the default k8s system pods along with newly created nginx-dev & nginx-staging.
 
-<!-- ![Pods across namespaces](images/task2-pods-all-namespaces.png) -->
+<img width="1811" height="994" alt="Screenshot from 2026-12-28 23-47-13" src="https://github.com/user-attachments/assets/f5407739-06c9-4ede-93ce-a0df07c7ec68" />
+
+
+<img width="1811" height="994" alt="Screenshot from 2026-12-28 23-47-20" src="https://github.com/user-attachments/assets/902c62d9-d1d4-41ad-a807-0a8ad47848b2" />
+
 
 ## Task 3 – Create your first Deployment
 

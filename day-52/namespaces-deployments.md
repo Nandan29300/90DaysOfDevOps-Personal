@@ -363,12 +363,48 @@ kubectl get deployment nginx-deployment -n dev -o jsonpath='{.spec.template.spec
 echo
 kubectl rollout history deployment/nginx-deployment -n dev
 ```
+### What Does Rollback Restore?
+
+Rollback restores the Deployment's previous **Pod template (`spec.template`)**, not the entire Deployment configuration.
+
+| Configuration                   | Restored? |
+|---------------------------------|-----------|
+| Container image                 | Yes       |
+| Environment variables           | Yes       |
+| Container ports                 | Yes       |
+| Resource requests and limits    | Yes       |
+| Readiness and liveness probes   | Yes       |
+| Desired replica count           | No        |
+| Entire Deployment configuration | No        |
+| Local YAML file                 | No        |
+| Application and database data   | No        |
+
+> Rollback restores the previous Pod template, not the entire Deployment or its application data.
+
 
 **Verify:** What image version is running after the rollback?
 
-**Answer:** Expected image after rollback: `nginx:1.24`. Actual image: [record output]. Rollback restores the Pod template, not necessarily every Deployment field; the replica count should remain 4 in this exercise. 
+**Answer:** Expected image after rollback: `nginx:1.24`. Actual image in the running cluster is 1.24, and image in the YAML file still points to 1.25. Rollback restores the Pod template, not necessarily every Deployment field; the replica count should remain 4 in this exercise. 
 
-<!-- ![Rollback](images/task6-rollback.png) -->
+```The original deleted Pods are not brought back. Fresh Pods are created using the previous Pod template.```
+
+<img width="1899" height="978" alt="Screenshot from 2026-12-29 01-07-23" src="https://github.com/user-attachments/assets/98356992-85c8-4e87-9977-87caede8a171" />
+
+<img width="1888" height="581" alt="6 1" src="https://github.com/user-attachments/assets/d740bb09-1050-4b08-b354-5b57edb4264b" />
+
+
+### Important Points to Remember
+
+| Concept | Description |
+|---------|-------------|
+| Rollback Scope | Rollback affects only the targeted Deployment, not every Deployment in the cluster. |
+| Rolling Update | Moves the application to a new Pod template. |
+| Rollback | Restores a previous Pod template. |
+| Rollout Trigger | Changing the Pod template (`spec.template`) triggers a new rollout. |
+| Scaling | Increasing or decreasing replicas alone does not create a new revision. |
+| Revision History | Old ReplicaSets are retained to support rollback, subject to `revisionHistoryLimit` (default: 10). |
+| Local YAML File | Rollback does not modify the local YAML file. It must be updated manually if needed. |
+| Application Data | Rollback does not restore application data or database contents. |
 
 ## Task 7 – Clean up
 
@@ -398,7 +434,7 @@ kubectl get pods -A
 
 **Answer:** Expected: Day 52 resources removed; system namespaces and system Pods remain. Actual result: [record output]. Local YAML files are unaffected by kubectl delete and can be reapplied after recreating required namespaces.
 
-<!-- ![Cleanup](images/task7-cleanup.png) -->
+<img width="1813" height="990" alt="image" src="https://github.com/user-attachments/assets/5cb3fd4f-96b8-4f11-8847-ff4bc2ec6bc2" />
 
 ## References
 

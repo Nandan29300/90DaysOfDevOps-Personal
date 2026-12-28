@@ -406,6 +406,47 @@ Rollback restores the Deployment's previous **Pod template (`spec.template`)**, 
 | Local YAML File | Rollback does not modify the local YAML file. It must be updated manually if needed. |
 | Application Data | Rollback does not restore application data or database contents. |
 
+
+### Points:
+1. Rollouts & Rollbacks can change anything inside spec.template, including container names, images, environment variables, labels, ports and resource limits.
+2. **revisionHistoryLimit: 10** means default Kubernetes retains up to 10 old ReplicaSets for future rollbacks by default. These old ReplicaSets generally have zero running Pods. They retain the previous Pod configurations without running unnecessary containers.
+3. **Revision**	Represents a version of the Pod template.
+4. **Local YAML** - Not automatically updated by rollout or rollback commands.
+5. **Application data** - Not restored by rollback.
+6. Rollback restores the previous Pod template, not the previous state of the entire application.
+7. Rollout: Triggered by changes to **spec.template**.
+8. Rollback: Restores a previous **spec.template** and associated **revision annotations**.
+
+```
+metadata used to track revision details, such as:
+- deployment.kubernetes.io/revision — Revision number.
+- kubernetes.io/change-cause — Description of what changed.
+
+Kubernetes manages the revision number automatically.
+
+A revision is a numbered version of the Deployment's Pod template.
+
+Action	                           Revision	   New rollout?
+Initial Deployment	                  1	          Yes
+Change image	                      2	          Yes
+Scale from 4 to 6 replicas	          2	          No
+Change rollout strategy	              2	          No
+Change revisionHistoryLimit           2 	      No
+Rollback to previous template	      3	          Yes
+```
+
+```
+Term	            What is it?
+Rollout	              Process
+Update	          Operation to change the Pod template
+RollingUpdate	      Strategy
+Recreate	          Strategy
+Rollback	      Operation to restore a previous Pod template
+Revision	          Version number
+```
+
+<img width="814" height="691" alt="image" src="https://github.com/user-attachments/assets/cc8f17fa-fc8d-4bb4-8486-d6c6ca57cb68" />
+
 ## Task 7 – Clean up
 
 **Challenge question / task:**

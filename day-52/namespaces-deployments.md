@@ -59,7 +59,14 @@ The final command counts Pods in the Running phase, which is not necessarily the
 
 **Verify:** How many Pods are running in `kube-system`?
 
-**My observation:** 12 Pods were running for 1 control plane & 2 worker nodes.
+**My observation:** 12 Pods were running for 1 control plane & 2 worker nodes, because The number of Pods in kube-system depends on your cluster configuration, node count and installed system add-ons.
+
+Every additional worker node typically adds two Pods to kube-system:
+- 1 kube-proxy Pod
+- 1 kindnet Pod
+
+So for 1 Control plane and 0 worker nodes = there will be 8 pods running in the kube-system namespace.
+For 1 Control plane and 1 worker nodes = there will 10 pods running in the kube-system namespace.
 
 <!-- Add screenshot after execution: ![Default namespaces](images/task1-default-namespaces.png) -->
 

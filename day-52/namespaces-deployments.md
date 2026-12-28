@@ -256,7 +256,9 @@ flowchart LR
 
 **Verify:** Is the replacement Pod’s name the same as the one you deleted, or different?
 
-**Answer:** The replacement has a different name and UID, usually the same ReplicaSet prefix. Record the old and new names: [actual names].
+**Answer:** The replacement has a different name and UID, usually the same ReplicaSet prefix. Record the old and new names: 
+- Old name: **nginx-deployment-585c5579f6-g4lcv**
+- New name: **nginx-deployment-585c5579f6-xmk6q**
 
 | Scenario | Standalone Pod | Deployment-managed Pod |
 |---|---|---|
@@ -301,7 +303,7 @@ kubectl get pods -n dev -l app=nginx
 
 **Verify:** When you scaled down from 5 to 2, what happened to the extra Pods?
 
-**Answer:** Scaling from 5 to 2 causes the ReplicaSet controller to terminate 3 managed Pods. The standalone nginx-dev Pod is not counted. Termination may take time.
+**Answer:** Scaling from 5 to 2 causes the ReplicaSet controller to terminate 3 managed Pods. The **standalone nginx-dev Pod** is not counted. Termination may take time.
 
 ### Declarative scaling
 
@@ -314,7 +316,7 @@ kubectl get deployments -n dev
 kubectl get pods -n dev -l app=nginx
 ```
 
-<!-- ![Declarative scaling](images/task5-declarative-scaling.png) -->
+<img width="1805" height="743" alt="image" src="https://github.com/user-attachments/assets/1f4934b2-0c89-4504-8e2b-6d4fda9b7b35" />
 
 Imperative commands change live state without editing the local YAML. Declarative configuration records desired state in a manifest and is useful for version control. Reapplying a changed replica field can override manual scaling. 
 

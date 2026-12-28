@@ -59,7 +59,7 @@ The final command counts Pods in the Running phase, which is not necessarily the
 
 **Verify:** How many Pods are running in `kube-system`?
 
-**My observation:** [Enter actual count]
+**My observation:** 12 Pods were running for 1 control plane & 2 worker nodes.
 
 <!-- Add screenshot after execution: ![Default namespaces](images/task1-default-namespaces.png) -->
 

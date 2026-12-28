@@ -17,8 +17,7 @@ kubectl get nodes
 kubectl get pods -A
 ```
 
-If the cluster is unreachable, check `sudo systemctl status docker`, `kind get clusters` and `docker ps -a` before creating anything new. Do not recreate a working cluster. All observations and screenshots below are to be recorded after running the commands; expected results are not actual execution results.
-
+If the cluster is unreachable, check `sudo systemctl status docker`, `kind get clusters` and `docker ps -a` before creating anything new. Do not recreate a working cluster.
 ## Task 1 – Explore default namespaces
 
 **Challenge question / task:**

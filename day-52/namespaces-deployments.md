@@ -219,12 +219,16 @@ Expected: 3 Deployment-managed Pods plus the standalone nginx-dev Pod in dev. Th
 
 | Column | Meaning |
 |---|---|
-| READY | Ready replicas / desired replicas |
-| UP-TO-DATE | Replicas using the desired Pod template |
-| AVAILABLE | Replicas Ready for at least `minReadySeconds` |
-| AGE | Time since Deployment creation |
+| READY | Ready replicas / desired replicas. (How many Pods are ready out of the requested number of Pods.) |
+| UP-TO-DATE | Replicas using the desired Pod template. (How many Pods are using the latest requested configuration.) |
+| AVAILABLE | Replicas Ready for at least `minReadySeconds`. (	How many Pods have remained ready for the required minimum duration.) |
+| AGE | Time since Deployment creation. (How long ago the Deployment was created.) |
 
-<!-- ![Deployment and Pods](images/task3-deployment.png) -->
+- By default, **minReadySeconds**: **0**.
+Since you haven't specified it in your YAML, a Ready Pod is immediately considered Available.
+
+<img width="1885" height="960" alt="3" src="https://github.com/user-attachments/assets/7a9c4b3b-f2e6-4f5c-8d9a-c56b202f1af1" />
+
 
 ## Task 4 – Self-healing
 
